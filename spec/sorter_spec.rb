@@ -51,5 +51,28 @@ RSpec.describe "sort" do
     it "raises exception if mass is not an integer" do
       expect { sort(1,1,1,'a') }.to raise_error(StandardError)
     end
+
+    it "raises exception if width is negative" do
+      expect { sort(-1,1,1,1) }.to raise_error(StandardError)
+    end
+
+    it "raises exception if height is negative" do
+      expect { sort(1,-1,1,1) }.to raise_error(StandardError)
+    end
+
+    it "raises exception if length is negative" do
+      expect { sort(1,1,-1,1) }.to raise_error(StandardError)
+    end
+
+    it "raises exception if mass is negative" do
+      expect { sort(1,1,1,-1) }.to raise_error(StandardError)
+    end
+  end
+
+  describe "edge cases" do
+    it "returns 'standard' if package dimensions and weight are all zeros" do
+      zero_package = sort(0,0,0,0)
+      expect(zero_package).to eq("standard")
+    end
   end
 end
