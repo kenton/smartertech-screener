@@ -3,7 +3,6 @@ BULKY_DIMENTION_THRESHOLD = 150
 HEAVY_THRESHOLD = 20
 SPECIAL_CATEGORIES = ["bulky", "heavy"].freeze
 
-
 def sort(width, height, length, mass)
   volume = (width * height * length)
   bulky_by_dimensions = [width, height, length].any? { |e| e >= BULKY_DIMENTION_THRESHOLD }
@@ -12,24 +11,16 @@ def sort(width, height, length, mass)
 
   categories = []
 
-  if bulky_by_volume
-    categories << "bulky"
-  end
-
-  if bulky_by_dimensions
-    categories << "bulky"
-  end
-
-  if heavy_by_mass
-    categories << "heavy"
-  end
-
+  categories << 'bulky' if bulky_by_volume || bulky_by_dimensions
+  categories << 'heavy' if heavy_by_mass
 
   if categories.empty?
-    "standard"
-  elsif SPECIAL_CATEGORIES.any? { |val| categories.include?(val) } && categories.one?
-    "special"
-  elsif SPECIAL_CATEGORIES.all? { |val| categories.include?(val) }
-    "rejected"
+    'standard'
+  # I don't love the use of `#one?` here. It could be easy to miss "why" you need to check
+  # that only one item is present (i.e. this is checking if either is present, not both)
+  elsif SPECIAL_CATEGORIES.any? { |sc| categories.include?(sc) } && categories.one?
+    'special'
+  elsif SPECIAL_CATEGORIES.all? { |sc| categories.include?(sc) }
+    'rejected'
   end
 end
