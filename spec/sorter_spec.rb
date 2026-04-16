@@ -30,4 +30,26 @@ RSpec.describe "sort" do
     bulky_and_heavy_package = sort(100,100,100, 20)
     expect(bulky_and_heavy_package).to eq("rejected")
   end
+
+  describe "validations" do
+    it "validates all values are integers" do
+      expect { sort(1,1,1,1) }.not_to raise_error
+    end
+
+    it "raises exception if width is not an integer" do
+      expect { sort('a',1,1,1) }.to raise_error(StandardError)
+    end
+
+    it "raises exception if height is not an integer" do
+      expect { sort(1,'a',1,1) }.to raise_error(StandardError)
+    end
+
+    it "raises exception if length is not an integer" do
+      expect { sort(1,1,'a',1) }.to raise_error(StandardError)
+    end
+
+    it "raises exception if mass is not an integer" do
+      expect { sort(1,1,1,'a') }.to raise_error(StandardError)
+    end
+  end
 end

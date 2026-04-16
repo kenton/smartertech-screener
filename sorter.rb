@@ -4,6 +4,11 @@ HEAVY_THRESHOLD = 20
 SPECIAL_CATEGORIES = ["bulky", "heavy"].freeze
 
 def sort(width, height, length, mass)
+  raise StandardError, 'Width must be an Integer' unless width.is_a?(Integer)
+  raise StandardError, 'Height must be an Integer' unless height.is_a?(Integer)
+  raise StandardError, 'Length must be an Integer' unless length.is_a?(Integer)
+  raise StandardError, 'Mass must be an Integer' unless mass.is_a?(Integer)
+
   volume = (width * height * length)
   bulky_by_dimensions = [width, height, length].any? { |e| e >= BULKY_DIMENSION_THRESHOLD }
   bulky_by_volume = volume >= BULKY_VOLUME_THRESHOLD
